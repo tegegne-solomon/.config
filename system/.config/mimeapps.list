@@ -22,3 +22,7 @@ application/x-extension-shtml=firefox.desktop;
 application/xhtml+xml=firefox.desktop;
 application/x-extension-xhtml=firefox.desktop;
 application/x-extension-xht=firefox.desktop;
+application/pdf=okularApplication_pdf.desktop;onlyoffice-desktopeditors.desktop;libreoffice-draw.desktop;
+text/plain=onlyoffice-desktopeditors.desktop;
+text/markdown=okularApplication_md.desktop;org.gnome.TextEditor.desktop;
+inode/directory=com.microsoft.VSCode.desktop;

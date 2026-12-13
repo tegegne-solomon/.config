@@ -1,7 +1,7 @@
 {
   "layer": "top",
   "position": "top",
-  "height": 15,
+  "height": 6,
 
   "modules-left": ["hyprland/workspaces"],
 
@@ -12,10 +12,9 @@
     "pulseaudio",
     "backlight",
     "battery",
-    "clock"
+    "clock",
+    "tray",
   ],
-
-
 
   "network": {
     "format-wifi": "{signalStrength}%",
@@ -41,11 +40,11 @@
   },
 
   "clock": {
-    "format": "{:%H:%M}",
+    "format": "{:%I:%M %p}",
   },
 
   "tray": {
-    "icon-size": 14,
+    "icon-size": 10,
     "spacing": 5,
   },
 }

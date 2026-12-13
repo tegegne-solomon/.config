@@ -1,27 +1,40 @@
 #!/usr/bin/env bash
-# Navigate to the directory where this script lives
-cd "$(dirname "${BASH_SOURCE}")"
+set -euo pipefail
 
-echo "Deploying configurations via GNU Stow..."
+repo_dir=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
+target_dir=${HOME:?HOME must be set}
 
-# Loop through every directory and stow it safely
+command -v stow >/dev/null || {
+    echo "GNU Stow is required. Install it with your distribution's package manager." >&2
+    exit 1
+}
+
+# These packages contain /etc paths and must be deployed explicitly to /.
+system_packages=(keyd ly)
+skip_packages=(myshorts "${system_packages[@]}")
+
+is_skipped() {
+    local package=$1 skipped
+    for skipped in "${skip_packages[@]}"; do
+        [[ $package == "$skipped" ]] && return 0
+    done
+    return 1
+}
+
+echo "Deploying user configurations to $target_dir via GNU Stow..."
+cd "$repo_dir"
 for dir in */; do
-    # Strip trailing slash
-    dir_clean=${dir%/}
-    
-    # Skip hidden folders like .git
-    if [[ "$dir_clean" == .* ]]; then
+    package=${dir%/}
+    is_skipped "$package" && {
+        echo "- Skipped: $package"
         continue
-    fi
-    
-    # EXCLUDE THE NOTES DIRECTORY FROM STOWING
-    if [[ "$dir_clean" == "myshorts" ]]; then
-        echo "- Skipped tracking folder: $dir_clean"
-        continue
-    fi
-    
-    stow "$dir_clean"
-    echo "✓ Linked package: $dir_clean"
+    }
+
+    stow --target "$target_dir" --restow "$package"
+    echo "✓ Linked package: $package"
 done
 
-echo "All profiles deployed successfully!"
+printf '\nSystem packages were not deployed (they target /etc): keyd, ly.\n'
+printf 'Deploy them explicitly after reviewing the changes:\n'
+printf '  sudo stow --dir %q --target / --restow keyd ly\n' "$repo_dir"
+printf 'If they were linked manually before, unlink those two /etc files first.\n'

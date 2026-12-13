@@ -1,5 +1,5 @@
 [user]
-    name = sele01
+	name = tegegne-solomon
     email = sele.edu21@gmail.com
 
 [core]
@@ -30,3 +30,5 @@
 
     # Ultimate visual log history tracker (Try typing 'git lg' in your terminal!)
     lg = log --graph --abbrev-commit --decorate --format=format:'%C(bold blue)%h%C(reset) - %C(bold green)(%ar)%C(reset) %s %C(italic white)— %an%C(reset)%C(bold yellow)%d%C(reset)' --all
+[credential]
+	helper = store

@@ -1,25 +1,34 @@
-Terminal
+# Terminal Shortcuts
 
-Tab (⇥): Automatically complete the file, directory, or command you're typing.
-Ctrl + C: Kill the current foreground process running in terminal.
-Ctrl + Z: Suspend the current foreground process running in terminal.
-Ctrl + D: Delete the character at the cursor location.
-Ctrl + L: Clears the screen just like clear command.
-Ctrl + A: Move the cursor to the beginning of the line.
-Ctrl + E: Move the cursor to the end of the line.
-Ctrl + U: Erases the complete line.
-Ctrl + K: Erase the part of the line after the cursor.
-Ctrl + W: Erase the word before the cursor.
-Ctrl + Y: Paste the last thing you cut from the clipboard.
-Ctrl + P: Go to the previous command in the command history.
-Ctrl + N: Go to the next command in the command history.
-Ctrl + R: Search for a command in command history.
+These are the default Bash/Readline bindings in Emacs editing mode. Fish and programs running inside the terminal can use different bindings.
 
+## Edit the current command
 
-Home
+| Key | Action |
+| --- | --- |
+| `Tab` | Ask the shell to complete a command, path, or argument |
+| `Ctrl + A` / `Ctrl + E` | Move to the start / end of the line |
+| `Ctrl + B` / `Ctrl + F` | Move back / forward one character |
+| `Alt + B` / `Alt + F` | Move back / forward one word |
+| `Ctrl + U` | Cut from the cursor to the start of the line |
+| `Ctrl + K` | Cut from the cursor to the end of the line |
+| `Ctrl + W` | Cut the word before the cursor |
+| `Ctrl + Y` | Yank the most recently cut text (the Readline kill ring) |
+| `Ctrl + L` | Clear the display; keep the current command |
+| `Ctrl + G` | Cancel the current editing or search operation |
 
-super + name(launch app)
-alt + tab(switch app)
-alt + f4(close window)
-ctrl + tab(switch tabs)
-alt + shift(workspace)
+`Ctrl + D` sends EOF when the prompt is empty; otherwise it deletes the character under the cursor. It does not “save” a command.
+
+## Processes and history
+
+| Key or command | Action |
+| --- | --- |
+| `Ctrl + C` | Interrupt the foreground process |
+| `Ctrl + Z` | Suspend the foreground process; use `fg` to resume it |
+| `Ctrl + R` | Search backward through command history; press again to continue searching |
+| `Ctrl + P` / `Ctrl + N` | Previous / next history entry |
+| `Alt + .` | Insert the last argument of the previous command |
+| `!!` | Expand to the previous command; inspect before running |
+| `history` | Print history entries |
+
+Desktop shortcuts belong in [Hyprland Cheat Sheet](Hyprland%20Cheat%20Sheet.md), not here: they are compositor-specific rather than terminal shortcuts.

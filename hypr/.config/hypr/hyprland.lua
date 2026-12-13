@@ -35,7 +35,7 @@ hl.config({
         layout = "master",
         gaps_in = 2,
         gaps_out = 4,
-        border_size = 4,
+        border_size = 2,
         col = {
             active_border = { colors = { "rgba(6699ccff)", "rgba(3366aaff)" }, angle = 45 },
             inactive_border = "rgba(333333aa)",
@@ -43,7 +43,7 @@ hl.config({
     },
 
     decoration = {
-        rounding = 15,
+        rounding = 5,
         shadow = { enabled = false },
         blur = { enabled = false },
     },
@@ -75,15 +75,19 @@ hl.config({
 })
 
 -- ---------- Window rules ----------
-hl.window_rule({ name = "code-workspace", match = { class = "^(code|Code|vscode)$" }, workspace = workspace.editor })
+hl.window_rule({
+    name = "code-workspace",
+    match = { class = "^(com[.]microsoft[.]VSCode|code|Code|vscode)$" },
+    workspace = workspace.editor,
+})
 hl.window_rule({
     name = "browser-workspace",
     match = { class = "^(firefox|google-chrome|chrome)$" },
-    workspace = workspace.browser .. " silent",
-    no_initial_focus = true,
+    workspace = workspace.browser,
+    -- no_initial_focus = true,
 })
 hl.window_rule({ name = "terminal-workspace", match = { class = "^kitty$" }, workspace = workspace.terminal })
-hl.window_rule({ name = "files-workspace", match = { class = "^(thunar|xpad)$" }, workspace = workspace.files })
+hl.window_rule({ name = "files-workspace", match = { class = "^(thunar|xpad|Files)$" }, workspace = workspace.files })
 hl.window_rule({ name = "media-workspace", match = { class = "^vlc$" }, workspace = workspace.media })
 
 -- ---------- Startup ----------

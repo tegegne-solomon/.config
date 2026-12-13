@@ -1,59 +1,41 @@
+# Browser and PDF Shortcuts
 
+## Vimium
 
+Vimium runs in the browser, and site-specific shortcuts can override it. Press `?` at any time for the bindings active in your installed extension.
 
-Vimium
-f (open link)
-F(open link in new tab)
-j/k(scroll down/up)
-gg/G(top/bottom page)
-T(search open tabs)
-x(close current tab)
-X(restore closed tab)
+| Key | Action |
+| --- | --- |
+| `j` / `k` | Scroll down / up |
+| `d` / `u` | Scroll half a page down / up |
+| `gg` / `G` | Go to the top / bottom |
+| `f` / `F` | Open a hinted link in this tab / a new tab |
+| `/`, `n`, `N` | Find; next / previous result |
+| `o` / `O` | Open a URL, bookmark, or history entry here / in a new tab |
+| `T` | Search open tabs |
+| `H` / `L` | Back / forward in browser history |
+| `x` / `X` | Close the current tab / restore the last closed tab |
+| `?` | Show Vimium help and personalized bindings |
 
+## Sioyek
 
+Sioyek keybindings are configurable; use its in-app help or configuration to confirm local changes. The following are useful defaults in an unmodified setup.
 
-Sioyek;	
+| Key | Action |
+| --- | --- |
+| `o` / `O` | Open a document / recent-document picker |
+| `j` / `k` | Scroll down / up |
+| `d` / `u` | Scroll half a page down / up |
+| `Space` / `Shift + Space` | Page down / up |
+| `gg` / `G` | First / last page |
+| `[count]gg` | Go to a page, for example `31gg` |
+| `+` / `-` | Zoom in / out |
+| `w` / `p` | Fit width / fit page |
+| `/`, `n`, `N` | Search; next / previous result |
+| `m` then a letter | Set a local mark |
+| `` ` `` then a letter | Jump to a local mark |
+| `b` | Add a bookmark |
+| `Backspace` / `Ctrl + Right` | Back / forward through viewing history |
+| `q` | Quit |
 
-# --- FILE NAVIGATION ---
-o               # Open file browser to select a new PDF
-O (Shift+o)     # Open searchable list of recently opened files
-t               # Open Table of Contents
-gg / G          # Go to first / last page of document
-[NUM]gg         # Go to specific page number (e.g., 31gg for page 31)
-
-# --- SCROLLING & MOVEMENT ---
-j / k           # Scroll down / up
-d / u           # Scroll down / up half a page
-Space           # Page down
-Shift+Space     # Page up
-Ctrl+d        	# Scroll down full page
-Ctrl+u        	# Scroll up full page
-Ctrl+PageDown	# Go to next page
-Ctrl+PageUp   	# Go to previous page
-
-# --- ZOOM & DISPLAY ---
-+ / -         # Zoom in / out
-w             # Fit page to screen width
-p             # Fit page to screen height
-F8            # Toggle dark mode
-F11           # Toggle full-screen mode
-
-# --- MARKS, BOOKMARKS & PORTALS ---
-m + [a-z]     # Set a local mark (e.g., 'mu' to set mark 'u')
-` + [a-z]     # Jump to a specific local mark
-b             # Create a bookmark at current location
-gb / gB       # Open bookmarks for current document / all documents
-p             # Create or activate a portal link between two locations
-
-# --- SEARCH & SMART JUMP ---
-/ / Ctrl+f    # Start text search
-n / N         # Jump to next / previous search result
-Middle Click  # Click reference/title to jump to it or search Google Scholar
-gh / gH       # Search highlights in current document / all documents
-
-# --- HISTORY & UTILITIES ---
-:             # Open interactive command palette / command mode
-Backspace     # Go back in viewing history
-Ctrl+Right    # Go forward in viewing history
-q             # Quit Sioyek
-
+Avoid treating a shortcut sheet as a substitute for the keymap when handling destructive or annotation actions: those bindings are especially likely to be customized between installations.

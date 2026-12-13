@@ -1,110 +1,73 @@
-# Hyprland Daily Reference Card
+# Hyprland Reference
 
-## Basic Controls
+This sheet mirrors `hypr/.config/hypr/hyprland.lua`. It assumes `SUPER` is the main modifier and the configured Dvorak/QWERTY layout toggle is enabled with `SUPER + Space`.
+
+## Launch and session
 
 | Shortcut | Action |
-|----------|--------|
-| `SUPER + Return` | Open terminal (kitty) |
-| `SUPER + C` | Close focused window |
+| --- | --- |
+| `SUPER + Return` | Open Kitty |
+| `SUPER + Shift + Return` | Open Kitty running Btop |
+| `SUPER + R` | Open Rofi's application launcher |
+| `SUPER + B` | Open Firefox |
+| `SUPER + P` | Open VS Code (`code`) |
+| `SUPER + C` | Close the focused window |
 | `SUPER + Shift + M` | Exit Hyprland |
-| `SUPER + R` | Open app launcher (rofi) |
-| `SUPER + V` | Clipboard history |
 | `SUPER + W` | Dismiss notifications |
+| `SUPER + V` | Choose and paste from Cliphist history |
+| `SUPER + Ctrl + E` | Open Thunar |
+| `SUPER + Ctrl + P` | Open Pavucontrol |
 
-## Workspace Layout
+## Workspaces
 
-| Workspace | Key | Purpose |
-|-----------|-----|---------|
-| 1 | `SUPER + A` | Code & Terminal |
-| 2 | `SUPER + O` | Projects |
-| 3 | `SUPER + E` | Browser (main) |
-| 4 | `SUPER + U` | Browser (dev/test) |
-| 5 | `SUPER + I` | Chat & Communication |
+| Workspace | Shortcut | Default destination |
+| --- | --- | --- |
+| 1 | `SUPER + A` | VS Code |
+| 2 | `SUPER + O` | Firefox and Chromium-family browsers |
+| 3 | `SUPER + E` | Kitty |
+| 4 | `SUPER + U` | Thunar, Xpad, and Files |
+| 5 | `SUPER + I` | VLC |
 
-## Focus Movement
+Use `SUPER + Shift + A/O/E/U/I` to send the focused window to workspaces 1–5 respectively. Browser placement is silent, so a newly opened browser does not steal focus.
 
-| Shortcut | Action |
-|----------|--------|
-| `SUPER + Tab` | Cycle to next window |
-| `SUPER + ←` | Focus window left |
-| `SUPER + →` | Focus window right |
-| `SUPER + ↑` | Focus window up |
-| `SUPER + ↓` | Focus window down |
-
-## Window Movement
+## Windows and master layout
 
 | Shortcut | Action |
-|----------|--------|
-| `SUPER + Shift + ←` | Move window left |
-| `SUPER + Shift + →` | Move window right |
-| `SUPER + Shift + ↑` | Move window up |
-| `SUPER + Shift + ↓` | Move window down |
-| `SUPER + Alt + ←` | Swap with window left |
-| `SUPER + Alt + →` | Swap with window right |
-
-## Master Layout
-
-| Shortcut | Action |
-|----------|--------|
-| `SUPER + M` | Swap window with master |
-| `SUPER + J` | Focus next in stack |
-| `SUPER + K` | Focus previous in stack |
-| `SUPER + I` | Add window as new master |
-| `SUPER + Shift + I` | Remove current master |
-
-## Window Resizing
-
-| Shortcut | Action |
-|----------|--------|
-| `SUPER + Ctrl + H` | Shrink width |
-| `SUPER + Ctrl + L` | Grow width |
-| `SUPER + Ctrl + K` | Shrink height |
-| `SUPER + Ctrl + J` | Grow height |
-| `SUPER + Left drag` | Move window (mouse) |
-| `SUPER + Right drag` | Resize window (mouse) |
-
-## Window States
-
-| Shortcut | Action |
-|----------|--------|
+| --- | --- |
+| `SUPER + L/R/U/D` | Focus left/right/up/down |
+| `SUPER + Shift + L/R/U/D` | Move the focused window left/right/up/down |
+| `SUPER + Alt + Left/Right` | Swap with the neighbour on that side |
+| `SUPER + M` | Swap the focused window with the master |
+| `SUPER + J/K` | Focus next/previous stack window |
 | `SUPER + F` | Toggle fullscreen |
 | `SUPER + Shift + F` | Toggle floating |
 | `SUPER + Shift + P` | Toggle pseudo-tile |
+| `SUPER + Left drag` | Move a window |
+| `SUPER + Right drag` | Resize a window |
 
-## Keyboard Layout
+The layout is `master`; new windows join the stack by default. There are no configured bindings for adding or removing masters.
 
-| Shortcut | Action |
-|----------|--------|
-| `Win + Space` | Toggle Dvorak/QWERTY |
-
-## Media Keys
-
-| Key | Action |
-|-----|--------|
-| Volume Up/Down | Adjust volume |
-| Mute | Toggle mute |
-| Brightness Up/Down | Adjust screen brightness |
-
-## Special Workspaces
+## Resize, special workspaces, and capture
 
 | Shortcut | Action |
-|----------|--------|
-| `SUPER + S` | Toggle notes overlay |
-| `SUPER + L` | Toggle reading overlay |
+| --- | --- |
+| `SUPER + Ctrl + H/L` | Decrease/increase width by 50 px |
+| `SUPER + Ctrl + K/J` | Decrease/increase height by 50 px |
+| `SUPER + S` | Toggle the `notes` special workspace |
+| `SUPER + Shift + R` | Toggle the `read` special workspace |
+| `Print` | Save a full-screen capture in `~/Pictures/screenshots/` and copy it |
+| `SUPER + Print` | Select an area, save it there, and copy it |
+| `SUPER + Shift + Print` | Select an area and annotate it in Swappy (temporary file) |
 
-## Screenshots
-
-| Shortcut | Action |
-|----------|--------|
-| `Print` | Full screen → save + clipboard |
-| `SUPER + Print` | Select area → save + clipboard |
-| `SUPER + Shift + Print` | Select area → edit with swappy |
-
-## Power Management
+## Power and media
 
 | Shortcut | Action |
-|----------|--------|
-| `SUPER + Shift + D` | Dim screen to 5% |
-| `SUPER + Shift + B` | Restore full brightness |
-| `SUPER + Shift + S` | Put PC to sleep |
-| `SUPER + Shift + L` | Lock screen |
+| --- | --- |
+| `SUPER + Shift + D/B` | Set brightness to 5% / 50% |
+| `SUPER + Shift + S` | Suspend |
+| `SUPER + Shift + L` | Lock with Hyprlock |
+| Volume keys | Raise, lower, or mute PipeWire's default output |
+| Brightness keys | Adjust display brightness by 5% |
+| Media play/next/previous/stop | Control the active Playerctl player |
+
+If a binding stops working, consult `hyprland.lua` first and then run `hyprctl binds` to see the active compositor bindings.
